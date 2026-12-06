@@ -34,7 +34,7 @@ Verwalte **Pfade mit Wildcards**. Praktisch, wenn in einem Pfad mehrere Projekte
 
 [Download vom Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=dipser.wildcard-project-manager)<br>
 [Download von Open VSX](https://open-vsx.org/extension/dipser/wildcard-project-manager)<br>
-[Download aus dem Git-Repository](https://raw.githubusercontent.com/dipser/wildcard-project-manager/develop/releases/wildcard-project-manager-1.0.4.vsix)<br>
+[Download aus dem Git-Repository](https://raw.githubusercontent.com/dipser/wildcard-project-manager/develop/releases/wildcard-project-manager-1.1.0.vsix)<br>
 Ältere Versionen siehe [`releases/`](https://github.com/dipser/wildcard-project-manager/tree/develop/releases)
 
 Manuelle Installation: In VS Code `Strg`+`Shift`+`P` drücken und "`Extensions: Install from VSIX...`" wählen. Danach erneut `Strg`+`Shift`+`P` und "`Developer: Reload Window`".
@@ -74,6 +74,7 @@ Statt einzelne Projekte aufzulisten definierst du **Gruppen**. Jede Gruppe hat e
 | `hidden` | Optional. Ordnernamen (auch mit `*`), die aus dem Scan-Ergebnis ausgeschlossen werden sollen. Bei mehrstufigen Mustern darf ein Eintrag **jede Ebene** meinen: `domain.com` blendet den ganzen Aufklapper aus, `domain.com/logs` genau einen Eintrag, und das kurze `logs` jeden so heißenden Ordner unter jeder Domain. |
 | `order` | Optional. Umsortieren auch per Drag & Drop. |
 | `collapsed` | Optional. Gruppe startet auf- oder zugeklappt. |
+| `sortByDomain` | Optional. `true` sortiert Subdomains direkt unter ihre Domain und zeigt sie mit `↳` davor: `example.com`, `↳ blog.example.com`, `↳ shop.example.com`. Als Domain gilt, was auf eine Endung aus Buchstaben endet; Namen ohne Punkt bleiben alphabetisch. |
 | `settings` | Optional. Einstellungen nach Ordnername (auch mit `*`): `icon-image` = [Codicon-ID](https://microsoft.github.io/vscode-codicons/dist/codicon.html), `icon-color` = [Theme-Farb-Id](https://code.visualstudio.com/api/references/theme-color). |
 
 ### Lokale und Remote Pfad-Angaben:

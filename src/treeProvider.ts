@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { ProjectGroup, ProjectSettings, readGroups, readGroupsForWrite, writeGroups } from './config';
+import { isSubdomain } from './domain';
 import { ProjectCache } from './projectCache';
 import { ResolvedProject, ResolveResult, findSettings, hasHardError, resolveGroup } from './projectResolver';
 import { sameUri } from './uri';
@@ -67,6 +68,11 @@ export class MessageNode {
 export type Node = GroupNode | FolderNode | ProjectNode | MessageNode;
 
 const byOrder = (a: ProjectGroup, b: ProjectGroup): number => (a.order ?? 0) - (b.order ?? 0);
+
+/** Mit sortByDomain stehen Subdomains als "↳ blog.x.de" unter ihrer Domain. Nur Anzeige: `label` bleibt Schlüssel für Filter und Einstellungen. */
+function displayLabel(node: ProjectNode | FolderNode): string {
+  return node.group.sortByDomain && isSubdomain(node.label) ? `↳ ${node.label}` : node.label;
+}
 
 /** Das auf Ebene `depth` getroffene Verzeichnis eines Projekts. */
 function folderUri(project: ResolvedProject, depth: number): vscode.Uri {
@@ -362,7 +368,7 @@ export class PathProjectManagerProvider
       // Bei aktivem Filter offen, sonst zu: bei dreißig Domains will niemand
       // beim Öffnen der Seitenleiste alle Unterverzeichnisse auf einmal sehen.
       const item = new vscode.TreeItem(
-        node.label,
+        displayLabel(node),
         this.filterQuery
           ? vscode.TreeItemCollapsibleState.Expanded
           : vscode.TreeItemCollapsibleState.Collapsed
@@ -382,7 +388,7 @@ export class PathProjectManagerProvider
     }
 
     if (node.kind === 'project') {
-      const item = new vscode.TreeItem(node.label, vscode.TreeItemCollapsibleState.None);
+      const item = new vscode.TreeItem(displayLabel(node), vscode.TreeItemCollapsibleState.None);
       // Stabile Id, damit treeView.reveal() den Eintrag wiederfindet.
       item.id = `${node.group.name} ${node.uri.toString()}`;
       item.contextValue = node.hidden ? 'projectHidden' : 'project';

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- New group option `sortByDomain`: subdomains are sorted right below their domain and shown with a `↳` prefix.
+
 ## 1.0.4
 
 - Expandable nodes can now carry their own icon and color, just like projects.

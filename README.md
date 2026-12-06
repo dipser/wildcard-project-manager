@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/dipser/wildcard-project-manager/develop/icons/marketplace-icon.png" alt="Wildcard Project Manager" width="128">
 </p> -->
 
-# <img src="https://raw.githubusercontent.com/dipser/wildcard-project-manager/develop/icons/marketplace-icon.png" alt="Wildcard Project Manager" width="26"> Wildcard Project Manager 1.0.4
+# <img src="https://raw.githubusercontent.com/dipser/wildcard-project-manager/develop/icons/marketplace-icon.png" alt="Wildcard Project Manager" width="26"> Wildcard Project Manager 1.1.0
 
 
 [![VS Code Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-007ACC?style=flat)](https://marketplace.visualstudio.com/items?itemName=dipser.wildcard-project-manager)
@@ -24,7 +24,7 @@ Manage **paths with wildcards**. Handy when a single path holds several projects
 
 [Download from Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=dipser.wildcard-project-manager)<br>
 [Download from Open VSX](https://open-vsx.org/extension/dipser/wildcard-project-manager)<br>
-[Download from Git-Repository](https://raw.githubusercontent.com/dipser/wildcard-project-manager/develop/releases/wildcard-project-manager-1.0.4.vsix)<br>
+[Download from Git-Repository](https://raw.githubusercontent.com/dipser/wildcard-project-manager/develop/releases/wildcard-project-manager-1.1.0.vsix)<br>
 Older versions in [`releases/`](https://github.com/dipser/wildcard-project-manager/tree/develop/releases)
 
 Manual Install: In VS Code press `Ctrl`+`Shift`+`P` and choose "`Extensions: Install from VSIX...`". Then press `Ctrl`+`Shift`+`P` again and choose "`Developer: Reload Window`".
@@ -64,6 +64,7 @@ Instead of listing individual projects you define **groups**. Each group has a n
 | `hidden` | Optional. Directory names (`*` allowed) to exclude from the scan result. With multi-level patterns an entry may name **any level**: `domain.com` hides that whole expandable node, `domain.com/logs` a single entry, and the bare `logs` every folder of that name under any domain. |
 | `order` | Optional. Can also be reordered by drag & drop. |
 | `collapsed` | Optional. Group starts expanded or collapsed. |
+| `sortByDomain` | Optional. `true` sorts subdomains right below their domain and prefixes them with `↳`: `example.com`, `↳ blog.example.com`, `↳ shop.example.com`. A name counts as a domain if it ends in an all-letter extension; names without a dot stay alphabetical. |
 | `settings` | Optional. Settings per directory name (`*` allowed): `icon-image` = [codicon ID](https://microsoft.github.io/vscode-codicons/dist/codicon.html), `icon-color` = [theme color ID](https://code.visualstudio.com/api/references/theme-color). |
 
 ### Local and remote path formats

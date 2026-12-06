@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { ProjectGroup, ProjectSettings } from './config';
+import { domainSortKey } from './domain';
 import { globMatch } from './glob';
 import { ProjectCache } from './projectCache';
 import { parseProjectPath } from './uri';
@@ -299,10 +300,22 @@ export async function resolveGroup(
 
   // Versteckte ans Ende, damit die gewohnte Reihenfolge beim Einblenden gleich
   // bleibt. Innerhalb dessen natürlich sortiert: "projekt-2" vor "projekt-10".
+  // Mit sortByDomain zählt je Ebene erst die Hauptdomain, dann die Subdomain.
+  const sortKey = (project: ResolvedProject): string[] =>
+    group.sortByDomain ? project.parts.flatMap(domainSortKey) : [project.name];
   projects.sort(
-    (a, b) =>
-      Number(a.hidden) - Number(b.hidden) ||
-      a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' })
+    (a, b) => Number(a.hidden) - Number(b.hidden) || compareKeys(sortKey(a), sortKey(b))
   );
   return { projects, errors };
+}
+
+/** Schlüssel Stück für Stück natürlich vergleichen. */
+function compareKeys(a: string[], b: string[]): number {
+  for (let i = 0; i < Math.min(a.length, b.length); i++) {
+    const diff = a[i].localeCompare(b[i], undefined, { numeric: true, sensitivity: 'base' });
+    if (diff) {
+      return diff;
+    }
+  }
+  return a.length - b.length;
 }

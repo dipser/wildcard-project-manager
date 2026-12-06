@@ -18,6 +18,8 @@ export interface ProjectGroup {
   hidden?: string[];
   order?: number;
   collapsed?: boolean;
+  /** Subdomains direkt unter ihrer Domain einsortieren ("blog.x.de" nach "x.de"). */
+  sortByDomain?: boolean;
   settings?: Record<string, ProjectSettings>;
 }
 
